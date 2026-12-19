@@ -1,19 +1,28 @@
 // Importera Fastify = require("fastify")({ logger: true}); 
 const fastify = require("fastify")({ logger: true });
 
-// Definiera en route för att testa webbtjänsten
+// Importera databasenpoolen
+const db = require("./config/db"); 
+
+// Grundläggande route
 fastify.get("/", async (request, reply) => {
-    return {message: "Game Collection API is running" }; 
+    return { message: "Game Collection API körs"};
 });
 
 // Starta servern
 const start = async () => {
     try {
-        await fastify.listen({ port: 3000});
+        // Testa databasanslutningen
+        await db.query("SELECT 1");
+        console.log("Databas anslutning lyckades!");
+
+        // Starta Fastify-servern
+        await fastify.listen({ port: 3000 });
+
     } catch (error) {
         fastify.log.error(error);
         process.exit(1);
     }
-}
+};
 
 start();
