@@ -1,11 +1,16 @@
 // Importera databaspoolen 
 const db = require("../config/db"); 
 
+
 // Hämta alla spel från databasen 
 const getAllGames = async () => {
     const [rows] = await db.execute("SELECT * FROM games");
 
-    return rows;
+    // Konvertera completed till boolean 
+    return rows.map(game => ({
+        ...game, 
+        completed: Boolean(game.completed)
+    }));
 };
 
 // Hämta ett specifikt spel baserat på ID 
@@ -15,8 +20,18 @@ const getGameById = async (id) => {
         [id]
     );
 
-    return rows[0];
+    // Kontrollera om spelets finns 
+    if (rows.length === 0) {
+        return null;
+    }
+
+    // Konvertera completed till boolean
+    return {
+        ...rows[0],
+        completed: Boolean(rows[0].completed)
+    };
 };
+
 
 // Lägg till ett nytt spel i databasen 
 const createGame = async (game) => {

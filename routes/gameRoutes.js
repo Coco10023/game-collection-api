@@ -4,6 +4,7 @@ const gameController = require("../controllers/gameControllers");
 
 // Importeera valideringsschemat 
 const gameSchema = require("../schemas/gameSchema");
+const idSchema = require("../schemas/idSchema");
 
 // Definiera routes
 const gameRoutes = async (fastify) => {
@@ -11,8 +12,14 @@ const gameRoutes = async (fastify) => {
     //Hämta alla spel
     fastify.get("/games", gameController.getAllGames);
 
+
     // Hämta ett specifikt spel
-    fastify.get("/games/:id", gameController.getGameById);
+    fastify.get("/games/:id", {
+        schema: {
+            params: idSchema
+        }
+    }, gameController.getGameById);
+
 
     // Lägg till ett nytt spel med validering
     fastify.post("/games", {
@@ -22,20 +29,11 @@ const gameRoutes = async (fastify) => {
     }, gameController.createGame);
 
     
-    // Uppdatera ett befintligt spel med validering (PUT)
+    // Uppdatera ett befintligt spel (PUT)
     fastify.put("/games/:id", {
         schema: {
-            body: gameSchema,
-            params: {
-                type: "object",
-                required: ["id"],
-                properties: {
-                    id: {
-                        type: "integer",
-                        minimum: 1
-                    }
-                }
-            }
+            params: idSchema,
+            body: gameSchema
         }
     }, gameController.updateGame);
 
@@ -43,19 +41,10 @@ const gameRoutes = async (fastify) => {
     // Radera ett befintligt spel
     fastify.delete("/games/:id", {
         schema: {
-            params: {
-                type: "object", 
-                required: ["id"],
-                properties: {
-                    id: {
-                        type: "integer",
-                        minimum: 1
-                    }
-                }
-            }
+            params: idSchema
         }
     }, gameController.deleteGame);
-}
+};
 
 // Exportera routes
 module.exports = gameRoutes;
