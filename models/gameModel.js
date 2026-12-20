@@ -18,8 +18,22 @@ const getGameById = async (id) => {
     return rows[0];
 };
 
+// Lägg till ett nytt spel i databasen 
+const createGame = async (game) => {
+    const { title, platform, release_year, completed } = game;
+
+    const [result] = await db.execute(
+        `INSERT INTO games (title, platform, release_year, completed)
+        VALUES (?, ?, ?, ?)`,
+        [title, platform, release_year, completed]
+    );
+
+    return result.insertId;
+}
+
 // Exportera modellens funktioner
 module.exports = {
     getAllGames,
-    getGameById
+    getGameById,
+    createGame
 }

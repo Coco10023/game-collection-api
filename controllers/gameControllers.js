@@ -42,9 +42,33 @@ const getGameById = async (request, reply) => {
         }
 };
 
+// Lägg till ett nytt spel
+const createGame = async (request, reply) => {
+    try {
+        // Hämta inkommande data 
+        const game = request.body; 
+
+        // Lägg till spelet i databasen 
+        const id = await gameModel.createGame(game);
+
+        // Returnera ett lyckat svar
+        return reply.code(201).send({
+            message: "Spel skapat framgångsrikt",
+            id: id
+        });
+    } catch (error) {
+        request.log.error(error);
+
+        return reply.code(500).send({
+            message: "Misslyckades att skapa spel"
+        });
+    }
+};
+
 // Exportera funktionerna
 module.exports = {
     getAllGames, 
-    getGameById
+    getGameById,
+    createGame
 }
 
