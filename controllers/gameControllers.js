@@ -65,10 +65,41 @@ const createGame = async (request, reply) => {
     }
 };
 
+// Uppdatera ett befintligt spel
+const updateGame = async (request, reply) => {
+    try {
+        // Hämta spelets ID och den nya informationen
+        const { id } = request.params;
+        const game = request.body; 
+
+        // Uppdatera spelet i databasen 
+        const affectedRows = await gameModel.updateGame(id, game);
+
+        // Kontrollera om spelet finns 
+        if (affectedRows === 0) {
+            return reply.code(404).send({
+                message: "Spel inte funnet"
+            });
+        }
+
+        // Returnera ett lyckat svar
+        return reply.code(200).send({
+            message: "Spel lyckades uppdatera"
+        });
+    } catch (error) {
+        request.log.error(error);
+
+        return reply.code(500).send({
+            message: "Misslyckades att uppdatera spelet"
+        });
+    }
+};
+
 // Exportera funktionerna
 module.exports = {
     getAllGames, 
     getGameById,
-    createGame
+    createGame,
+    updateGame
 }
 

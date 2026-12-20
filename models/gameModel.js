@@ -31,9 +31,26 @@ const createGame = async (game) => {
     return result.insertId;
 }
 
+// Uppdatera ett befintligt spel i databasen 
+const updateGame = async (id, game) => {
+    const { title, platform, release_year, completed } = game;
+
+    const [result] = await db.execute(
+        `UPDATE games
+        SET title = ?, platform = ?, release_year = ?, completed = ?
+        WHERE id = ?`,
+        [title, platform, release_year, completed, id]
+    );
+
+    return result.affectedRows;
+
+};
+
+
 // Exportera modellens funktioner
 module.exports = {
     getAllGames,
     getGameById,
-    createGame
+    createGame,
+    updateGame
 }

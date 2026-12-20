@@ -20,6 +20,25 @@ const gameRoutes = async (fastify) => {
             body: gameSchema
         }
     }, gameController.createGame);
+    
+    
+    // Uppdatera ett befintligt spel med validering (PUT)
+    fastify.put("/games/:id", {
+        schema: {
+            body: gameSchema,
+            params: {
+                type: "object",
+                required: ["id"],
+                properties: {
+                    id: {
+                        type: "integer",
+                        minimum: 1
+                    }
+                }
+            }
+        }
+    }, gameController.updateGame);
+
 };
 
 // Exportera routes
