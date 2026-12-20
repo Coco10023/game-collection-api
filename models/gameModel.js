@@ -46,11 +46,23 @@ const updateGame = async (id, game) => {
 
 };
 
+// Radera ett spel från databasen 
+const deleteGame = async (id) => {
+    const [result] = await db.execute(
+        "DELETE FROM games WHERE id = ?",
+        [id]
+    );
+
+    return result.affectedRows;
+
+};
+
 
 // Exportera modellens funktioner
 module.exports = {
     getAllGames,
     getGameById,
     createGame,
-    updateGame
+    updateGame,
+    deleteGame
 }

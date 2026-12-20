@@ -95,11 +95,42 @@ const updateGame = async (request, reply) => {
     }
 };
 
+
+// Radera ett befintligt spel
+const deleteGame = async (request, reply) => {
+    try {
+        // Hämta spelets ID
+        const { id } = request.params;
+
+        // Radera spelet frn databasen
+        const affectedRows = await gameModel.deleteGame(id);
+
+        // Kontrollera om spelet finns
+        if (affectedRows === 0) {
+            return reply.code(404).send({
+                message: "Spel inte funnet"
+            });
+        }
+
+        // Returnera ett lyckat svar
+        return reply.code(200).send({
+            message: "Spel raderades framgångsrikt"
+        });
+    } catch (error) {
+        request.log.error(error);
+
+        return reply.code(500).send({
+            message: "MIsslyckades att radera spel"
+        });
+    }
+};
+
 // Exportera funktionerna
 module.exports = {
     getAllGames, 
     getGameById,
     createGame,
-    updateGame
+    updateGame,
+    deleteGame
 }
 

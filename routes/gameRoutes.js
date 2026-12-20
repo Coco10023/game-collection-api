@@ -20,7 +20,7 @@ const gameRoutes = async (fastify) => {
             body: gameSchema
         }
     }, gameController.createGame);
-    
+
     
     // Uppdatera ett befintligt spel med validering (PUT)
     fastify.put("/games/:id", {
@@ -39,7 +39,23 @@ const gameRoutes = async (fastify) => {
         }
     }, gameController.updateGame);
 
-};
+
+    // Radera ett befintligt spel
+    fastify.delete("/games/:id", {
+        schema: {
+            params: {
+                type: "object", 
+                required: ["id"],
+                properties: {
+                    id: {
+                        type: "integer",
+                        minimum: 1
+                    }
+                }
+            }
+        }
+    }, gameController.deleteGame);
+}
 
 // Exportera routes
 module.exports = gameRoutes;
