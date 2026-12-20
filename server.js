@@ -4,6 +4,14 @@ const fastify = require("fastify")({ logger: true });
 // Importera databasenpoolen
 const db = require("./config/db"); 
 
+
+// Importera routes
+const gameRoutes = require("./routes/gameRoutes");
+
+// Registrera routes 
+fastify.register(gameRoutes); 
+
+
 // Grundläggande route
 fastify.get("/", async (request, reply) => {
     return { message: "Game Collection API körs"};
